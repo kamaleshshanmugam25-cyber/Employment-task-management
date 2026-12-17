@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETMS - Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+<style>
+/* =========================================================
+   ETMS LOGIN PAGE
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(79, 70, 229, 0.18),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(14, 165, 233, 0.12),
+      transparent 40%
+    ),
+    var(--bg-main, #0f172a);
+
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   LOGIN CONTAINER
+   ========================================================= */
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
+  padding: 20px;
+}
+
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.login-card {
+  width: 100%;
+
+  background: var(--bg-card, #1e293b);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+
+  padding: 36px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35);
+
+  position: relative;
+
+  /* IMPORTANT:
+     Removed top and bottom positioning
+     so the card stays centered.
+  */
+}
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-icon {
+  width: 64px;
+  height: 64px;
+
+  margin: 0 auto 15px;
+
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4f46e5,
+      #0ea5e9
+    );
+
+  color: #ffffff;
+
+  font-size: 28px;
+
+  box-shadow:
+    0 8px 25px rgba(79, 70, 229, 0.35);
+}
+
+.login-brand h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.login-brand p {
+  color: #94a3b8;
+
+  margin-top: 8px;
+  margin-bottom: 0;
+
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+
+  color: #cbd5e1;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  display: block;
+
+  width: 100%;
+  height: 44px;
+
+  padding: 11px 14px;
+
+  border-radius: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  background: #0f172a !important;
+
+  color: #ffffff !important;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+
+  outline: none;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.form-group input::placeholder {
+  color: #64748b;
+}
+
+.form-group input:focus {
+  border-color: #6366f1;
+
+  background: #111c31 !important;
+
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* =========================================================
+   LOGIN BUTTON
+   ========================================================= */
+
+.login-button {
+  display: flex;
+
+  width: 100%;
+  height: 44px;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 12px;
+
+  border: none;
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4f46e5,
+      #7c3aed
+    );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.login-button:hover {
+  opacity: 0.95;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(79, 70, 229, 0.35);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+.login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================================
+   LOGIN ERROR
+   ========================================================= */
+
+.login-error {
+  display: none;
+
+  margin-bottom: 15px;
+
+  padding: 10px;
+
+  border-radius: 8px;
+
+  background:
+    rgba(239, 68, 68, 0.15);
+
+  border:
+    1px solid rgba(239, 68, 68, 0.25);
+
+  color: #f87171;
+
+  text-align: center;
+
+  font-size: 0.85rem;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  body {
+    align-items: center;
+    padding: 15px 0;
+  }
+
+  .login-container {
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+
+  .login-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 25px;
+  }
+
+  .login-brand h1 {
+    font-size: 1.5rem;
+  }
+
+  .login-brand p {
+    font-size: 0.8rem;
+  }
+
+  .form-group input {
+    height: 44px;
+  }
+
+  .login-button {
+    height: 44px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .login-card {
+    padding: 24px 18px;
+  }
+
+  .login-brand {
+    margin-bottom: 24px;
+  }
+
+  .login-brand h1 {
+    font-size: 1.35rem;
+  }
+}
+
+/* =========================================================
+   QUICK ROLE SWITCHER
+   ========================================================= */
+
+.quick-role-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.quick-role-label {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.quick-role-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.quick-role-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.7);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-role-btn:hover {
+  border-color: #6366f1;
+  color: #ffffff;
+  background: rgba(99, 102, 241, 0.18);
+  transform: translateY(-1px);
+}
+</style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <div class="login-card">
+
+      <div class="login-brand">
+        <div class="login-icon">
+          <i class="fas fa-layer-group"></i>
+        </div>
+
+        <h1>ETMS Enterprise</h1>
+        <p>Employee Task & Project Management</p>
+      </div>
+
+      <form id="login-form">
+
+        <div class="login-error" id="login-error"></div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+
+        <button type="submit" class="login-button" id="login-button">
+          <i class="fas fa-right-to-bracket"></i>
+          Login
+        </button>
+
+      </form>
+
+      <div class="quick-role-section">
+        <div class="quick-role-label">Quick Role Switcher</div>
+        <div class="quick-role-buttons">
+          <button type="button" class="quick-role-btn" onclick="quickLogin('admin')">
+            <i class="fas fa-shield-halved"></i> Admin
+          </button>
+          <button type="button" class="quick-role-btn" onclick="quickLogin('manager')">
+            <i class="fas fa-user-tie"></i> Manager
+          </button>
+          <button type="button" class="quick-role-btn" onclick="quickLogin('employee')">
+            <i class="fas fa-user"></i> Employee
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+  
+  <script>
+    // If already logged in, go to ETMS
+    if (API.getToken() && API.getUser()) {
+      window.location.href = '/';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const button = document.getElementById('login-button');
+      const errorBox = document.getElementById('login-error');
+
+      errorBox.style.display = 'none';
+      button.disabled = true;
+      button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+
+      try {
+        await Auth.login(email, password);
+
+        window.location.href = '/';
+
+      } catch (error) {
+        errorBox.textContent = error.message || 'Login failed';
+        errorBox.style.display = 'block';
+
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-right-to-bracket"></i> Login';
+      }
+    });
+
+    async function quickLogin(role) {
+      const errorBox = document.getElementById('login-error');
+
+      errorBox.style.display = 'none';
+
+      try {
+        await Auth.quickSwitchRole(role);
+
+        window.location.href = '/';
+
+      } catch (error) {
+        errorBox.textContent = error.message || 'Quick login failed';
+        errorBox.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>

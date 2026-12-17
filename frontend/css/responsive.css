@@ -1,0 +1,1071 @@
+﻿/* =======================================================
+   Responsive Breakpoints & Mobile Adaptations
+======================================================= */
+
+@media (max-width: 1200px) {
+  .dashboard-row {
+    grid-template-columns: 1fr;
+  }
+  .kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+
+  .app-sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+  }
+
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+
+  .navbar-search {
+    width: 200px;
+  }
+
+  .navbar-search input:focus {
+    width: 240px;
+  }
+
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+
+  .page-container {
+    padding: 20px 16px 40px 16px;
+  }
+
+  .dashboard-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-navbar {
+    padding: 0 16px;
+  }
+
+  .role-switcher {
+    display: none;
+  }
+
+  .navbar-search {
+    display: none;
+  }
+
+  .notification-dropdown {
+    right: 8px;
+    width: calc(100vw - 16px);
+  }
+
+  .modal-card {
+    padding: 0;
+  }
+}
+/* =========================================
+   MOBILE SIDEBAR
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    /* Show sidebar when opened */
+    body.mobile-sidebar-open .app-sidebar {
+        transform: translateX(0);
+    }
+
+    /* Main content uses full mobile width */
+    .main-content {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+
+    /* Mobile menu button */
+    .mobile-menu-btn {
+        display: flex !important;
+    }
+
+    /* Prevent desktop collapsed state from affecting mobile */
+    body.sidebar-collapsed .app-sidebar {
+        width: 260px;
+    }
+
+    body.sidebar-collapsed .main-content {
+        margin-left: 0 !important;
+    }
+
+    /* Sidebar text must be visible when opened */
+    body.sidebar-collapsed .app-sidebar .brand-text,
+    body.sidebar-collapsed .app-sidebar .nav-link span,
+    body.sidebar-collapsed .app-sidebar .menu-category,
+    body.sidebar-collapsed .app-sidebar .user-meta {
+        display: block;
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Sidebar menu */
+    body.sidebar-collapsed .app-sidebar .nav-link {
+        justify-content: flex-start;
+        padding: 12px 16px;
+        gap: 14px;
+    }
+
+    body.sidebar-collapsed .app-sidebar .sidebar-brand {
+        padding: 0 20px;
+        justify-content: flex-start;
+    }
+
+    body.sidebar-collapsed .app-sidebar .brand-logo-wrap {
+        justify-content: flex-start;
+        width: auto;
+    }
+
+    body.sidebar-collapsed .app-sidebar .sidebar-user-card {
+        justify-content: flex-start;
+    }
+}
+/* =========================================================
+   ETMS FINAL RESPONSIVE SYSTEM
+   Put this at the VERY END of your CSS
+   ========================================================= */
+
+
+/* =========================================================
+   DESKTOP
+   ========================================================= */
+
+@media (min-width: 901px) {
+
+    .app-sidebar {
+        width: var(--sidebar-width);
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+        min-width: 0;
+    }
+
+    .mobile-menu-btn {
+        display: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+   901px -> 769px
+   ========================================================= */
+
+@media (max-width: 900px) and (min-width: 769px) {
+
+    .app-sidebar {
+        width: 240px;
+    }
+
+    .main-content {
+        margin-left: 240px !important;
+        width: calc(100% - 240px);
+    }
+
+    .page-container {
+        padding: 24px 20px 50px;
+    }
+
+    .navbar-search {
+        width: 220px;
+    }
+
+    .kanban-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .dashboard-row {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   768px AND BELOW
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    /* -----------------------------------------
+       GLOBAL
+       ----------------------------------------- */
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    * {
+        max-width: 100%;
+    }
+
+
+    /* -----------------------------------------
+       APP LAYOUT
+       ----------------------------------------- */
+
+    .app-layout {
+        width: 100%;
+        min-width: 0;
+        display: block;
+    }
+
+
+    /* -----------------------------------------
+       SIDEBAR
+       ----------------------------------------- */
+
+    .app-sidebar {
+        position: fixed !important;
+
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+
+        width: 260px !important;
+        max-width: 85vw;
+
+        height: 100vh;
+
+        transform: translateX(-105%) !important;
+
+        z-index: 2000;
+
+        overflow: hidden;
+
+        transition: transform 0.3s ease;
+
+        box-shadow: var(--shadow-lg);
+    }
+
+
+    /* Open sidebar */
+
+    body.sidebar-open .app-sidebar,
+    body.mobile-sidebar-open .app-sidebar {
+        transform: translateX(0) !important;
+    }
+
+
+    /* -----------------------------------------
+       SIDEBAR CONTENT
+       ----------------------------------------- */
+
+    body.sidebar-open .app-sidebar .sidebar-menu,
+    body.mobile-sidebar-open .app-sidebar .sidebar-menu,
+
+    body.sidebar-open .app-sidebar .sidebar-footer,
+    body.mobile-sidebar-open .app-sidebar .sidebar-footer {
+
+        display: flex;
+    }
+
+
+    body.sidebar-open .app-sidebar .brand-text,
+    body.mobile-sidebar-open .app-sidebar .brand-text {
+
+        display: block;
+        opacity: 1;
+        visibility: visible;
+    }
+
+
+    .app-sidebar .sidebar-brand {
+        width: 100%;
+        height: var(--navbar-height);
+        padding: 0 20px;
+    }
+
+
+    .app-sidebar .brand-logo-wrap {
+        width: auto;
+        height: auto;
+        justify-content: flex-start;
+    }
+
+
+    .app-sidebar .sidebar-menu {
+        padding: 20px 14px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+
+    .app-sidebar .nav-link {
+        padding: 12px 16px;
+        gap: 14px;
+        width: 100%;
+    }
+
+
+    /* -----------------------------------------
+       MAIN CONTENT
+       ----------------------------------------- */
+
+    .main-content,
+
+    body.sidebar-collapsed .main-content,
+    body.sidebar-open .main-content,
+    body:not(.sidebar-open) .main-content {
+
+        margin-left: 0 !important;
+
+        width: 100% !important;
+
+        min-width: 0;
+
+        max-width: 100%;
+    }
+
+
+    /* -----------------------------------------
+       NAVBAR
+       ----------------------------------------- */
+
+    .app-navbar {
+        width: 100%;
+
+        height: 64px;
+
+        padding: 0 12px !important;
+
+        gap: 8px;
+
+        position: sticky;
+
+        top: 0;
+
+        z-index: 1500;
+    }
+
+
+    .navbar-left {
+        flex: 1 1 auto;
+
+        min-width: 0;
+
+        width: auto;
+
+        gap: 10px;
+    }
+
+
+    /* Mobile hamburger */
+
+    .mobile-menu-btn {
+        display: flex !important;
+
+        width: 42px;
+        height: 42px;
+
+        flex-shrink: 0;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    /* -----------------------------------------
+       SEARCH
+       ----------------------------------------- */
+
+    .navbar-search {
+        display: none !important;
+    }
+
+
+    /* -----------------------------------------
+       NAVBAR RIGHT
+       ----------------------------------------- */
+
+    .navbar-right,
+
+    .app-navbar > div:last-child {
+
+        display: flex !important;
+
+        align-items: center;
+
+        gap: 7px;
+
+        min-width: 0;
+
+        max-width: 100%;
+
+        flex-shrink: 1;
+
+        overflow: hidden;
+    }
+
+
+    /* Hide unnecessary desktop information */
+
+    .navbar-user-info {
+        display: none !important;
+    }
+
+
+    .navbar-user {
+        gap: 6px;
+    }
+
+
+    #nav-user-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+
+    /* Logout button */
+
+    .app-navbar .btn-danger {
+
+        width: 40px;
+        height: 40px;
+
+        padding: 0;
+
+        font-size: 0;
+
+        flex-shrink: 0;
+    }
+
+
+    .app-navbar .btn-danger i {
+        font-size: 1rem;
+        margin: 0;
+    }
+
+
+    /* Clock */
+
+    .clock-widget {
+        display: none !important;
+    }
+
+
+    /* Notification */
+
+    .notification-bell-btn {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+    }
+
+
+    /* -----------------------------------------
+       PAGE CONTAINER
+       ----------------------------------------- */
+
+    .page-container {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        padding: 18px 12px 40px;
+
+        margin: 0;
+
+        overflow-x: hidden;
+    }
+
+
+    /* -----------------------------------------
+       HEADINGS
+       ----------------------------------------- */
+
+    h1 {
+        font-size: 1.55rem;
+        line-height: 1.25;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+
+
+    /* -----------------------------------------
+       BUTTONS
+       ----------------------------------------- */
+
+    .btn {
+        min-height: 42px;
+
+        padding: 9px 14px;
+
+        font-size: 0.85rem;
+
+        max-width: 100%;
+    }
+
+
+    .btn-sm {
+        min-height: 36px;
+
+        padding: 7px 11px;
+    }
+
+
+    /* -----------------------------------------
+       DASHBOARD
+       ----------------------------------------- */
+
+    .dashboard-row {
+
+        display: grid;
+
+        grid-template-columns: 1fr !important;
+
+        gap: 14px;
+
+        width: 100%;
+    }
+
+
+    .dashboard-hero {
+
+        width: 100%;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 14px;
+    }
+
+
+    .hero-actions {
+
+        width: 100%;
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+    }
+
+
+    /* -----------------------------------------
+       WORKSPACE TOOLBAR
+       ----------------------------------------- */
+
+    .workspace-toolbar {
+
+        width: 100%;
+
+        padding: 14px;
+
+        margin-bottom: 16px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+
+        overflow: hidden;
+    }
+
+
+    .toolbar-filters {
+
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 8px;
+    }
+
+
+    .filter-select {
+
+        width: 100%;
+
+        min-height: 42px;
+    }
+
+
+    .view-toggle {
+
+        width: 100%;
+    }
+
+
+    .view-toggle-btn {
+
+        flex: 1;
+
+        justify-content: center;
+
+        padding: 9px 8px;
+    }
+
+
+    /* -----------------------------------------
+       KANBAN
+       ----------------------------------------- */
+
+    .kanban-board {
+
+        display: grid;
+
+        grid-template-columns: 1fr !important;
+
+        width: 100%;
+
+        gap: 14px;
+
+        overflow: visible;
+    }
+
+
+    .kanban-column {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        max-height: none;
+
+        min-width: 0;
+    }
+
+
+    .kanban-cards-wrap {
+
+        width: 100%;
+
+        min-width: 0;
+
+        padding: 10px;
+    }
+
+
+    /* -----------------------------------------
+       TASK CARD
+       ----------------------------------------- */
+
+    .task-card {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        padding: 14px;
+
+        min-width: 0;
+
+        overflow: hidden;
+    }
+
+
+    .task-card-header {
+
+        min-width: 0;
+
+        flex-wrap: wrap;
+    }
+
+
+    .task-card-title {
+
+        font-size: 0.9rem;
+
+        overflow-wrap: anywhere;
+    }
+
+
+    .task-card-desc {
+
+        overflow-wrap: anywhere;
+    }
+
+
+    .project-tag {
+
+        max-width: 100%;
+
+        flex-shrink: 1;
+    }
+
+
+    .task-card-footer {
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+    }
+
+
+    /* -----------------------------------------
+       PROJECT CARDS
+       ----------------------------------------- */
+
+    .project-card {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        padding: 16px;
+
+        min-width: 0;
+    }
+
+
+    /* -----------------------------------------
+       GLASS PANELS
+       ----------------------------------------- */
+
+    .glass-panel {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        min-width: 0;
+    }
+
+
+    /* -----------------------------------------
+       FORMS
+       ----------------------------------------- */
+
+    .form-group {
+
+        width: 100%;
+    }
+
+
+    .form-control,
+
+    select.form-control,
+
+    textarea.form-control {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        font-size: 16px;
+    }
+
+
+    /* -----------------------------------------
+       MODALS
+       ----------------------------------------- */
+
+    .modal-overlay {
+
+        padding: 10px;
+
+        align-items: center;
+    }
+
+
+    .modal-card {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        max-height: 94vh;
+
+        border-radius: 14px;
+
+        overflow-y: auto;
+    }
+
+
+    .modal-header {
+
+        padding: 16px;
+    }
+
+
+    .modal-body {
+
+        padding: 16px;
+    }
+
+
+    .modal-footer {
+
+        padding: 14px 16px;
+
+        flex-wrap: wrap;
+    }
+
+
+    .modal-footer .btn {
+
+        flex: 1;
+
+        min-width: 110px;
+    }
+
+
+    /* -----------------------------------------
+       PROGRESS
+       ----------------------------------------- */
+
+    .progress-slider-box {
+
+        padding: 14px;
+    }
+
+
+    /* -----------------------------------------
+       COMMENTS
+       ----------------------------------------- */
+
+    .comments-stream {
+
+        max-height: 300px;
+
+        padding-right: 0;
+    }
+
+
+    .comment-bubble {
+
+        padding: 10px 12px;
+    }
+
+
+    /* -----------------------------------------
+       NOTIFICATIONS
+       ----------------------------------------- */
+
+    .notification-dropdown {
+
+        position: fixed;
+
+        top: 70px;
+
+        left: 8px;
+
+        right: 8px;
+
+        width: auto;
+
+        max-width: none;
+
+        max-height: calc(100vh - 85px);
+
+        overflow-y: auto;
+    }
+
+
+    /* -----------------------------------------
+       TOAST
+       ----------------------------------------- */
+
+    .toast-container {
+
+        left: 10px;
+
+        right: 10px;
+
+        bottom: 15px;
+    }
+
+
+    .toast {
+
+        width: 100%;
+
+        min-width: 0;
+
+        max-width: 100%;
+    }
+
+
+    /* -----------------------------------------
+       TABLES
+       ----------------------------------------- */
+
+    .table-container {
+
+        width: 100%;
+
+        overflow-x: auto;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+
+    table {
+
+        min-width: 600px;
+    }
+
+
+    /* -----------------------------------------
+       PREVENT LONG TEXT FROM BREAKING LAYOUT
+       ----------------------------------------- */
+
+    .task-card,
+    .project-card,
+    .glass-panel,
+    .kanban-column,
+    .workspace-toolbar {
+
+        overflow-wrap: anywhere;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   480px AND BELOW
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .page-container {
+
+        padding: 14px 10px 35px;
+    }
+
+
+    .app-navbar {
+
+        padding: 0 10px !important;
+    }
+
+
+    .app-sidebar {
+
+        width: 280px !important;
+
+        max-width: 88vw;
+    }
+
+
+    .mobile-menu-btn {
+
+        width: 40px;
+
+        height: 40px;
+    }
+
+
+    .notification-bell-btn {
+
+        width: 36px;
+
+        height: 36px;
+    }
+
+
+    #nav-user-avatar {
+
+        width: 34px;
+
+        height: 34px;
+    }
+
+
+    .task-card {
+
+        padding: 12px;
+    }
+
+
+    .kanban-cards-wrap {
+
+        padding: 8px;
+    }
+
+
+    .workspace-toolbar {
+
+        padding: 12px;
+    }
+
+
+    .hero-actions {
+
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        width: 100%;
+    }
+
+
+    .hero-actions .btn {
+
+        width: 100%;
+    }
+
+
+    .modal-footer {
+
+        flex-direction: column;
+    }
+
+
+    .modal-footer .btn {
+
+        width: 100%;
+
+        flex: none;
+    }
+
+}
